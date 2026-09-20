@@ -180,13 +180,6 @@ return view.extend({
 			]);
 		}
 
-		/* Mark user edited */
-		s = m.section(form.NamedSection, 'global', 'turboacc');
-		o = s.option(form.HiddenValue, 'set');
-		o.load = (/* ... */) => { return 1 };
-		o.readonly = true;
-		o.rmempty = false;
-
 		s = m.section(form.NamedSection, 'config', 'turboacc');
 
 		o = s.option(form.ListValue, 'fastpath', _('Fastpath engine'),

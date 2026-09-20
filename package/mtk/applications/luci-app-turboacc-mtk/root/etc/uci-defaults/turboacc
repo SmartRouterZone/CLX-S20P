@@ -1,43 +1,50 @@
 #!/bin/sh
 
-[ "$(uci -q get "turboacc.global.set")" -eq "1" ] && exit 0
+set_default() {
+	uci -q get "turboacc.config.$1" >/dev/null ||
+		uci -q set "turboacc.config.$1=$2"
+}
 
-cat <<-EOF > "/etc/config/turboacc"
+[ -e /etc/config/turboacc ] || touch /etc/config/turboacc || exit 1
+uci -q get turboacc.config >/dev/null ||
+	uci -q set turboacc.config=turboacc || exit 1
 
-config turboacc 'global'
-	option set '0'
-
-config turboacc 'config'
-	option tcpcca 'cubic'
-
-EOF
-
-kernel_ver="$(uname -r)"
-
-if [ -e "/lib/modules/$kernel_ver/mtkhnat.ko" ]; then
-	uci -q set "turboacc.config.fastpath"="mediatek_hnat"
-	uci -q set "turboacc.config.fastpath_mh_eth_hnat"="1"
-	# uci -q set "turboacc.config.fastpath_mh_eth_hnat_v6"="1"
-	# uci -q set "turboacc.config.fastpath_mh_eth_hnat_macvlan"="0"
-	uci -q set "turboacc.config.fastpath_mh_eth_hnat_bind_rate"="30"
-	# uci -q set "turboacc.config.fastpath_mh_eth_hnat_ppenum"="2"
-elif [ -e "/lib/modules/$kernel_ver/fast-classifier.ko" ]; then
-	uci -q set "turboacc.config.fastpath"="fast_classifier"
-	uci -q set "turboacc.config.fastpath_fc_br"="1"
-	if [ -d "/proc/sys/net/ipv6" ]; then
-		uci -q set "turboacc.config.fastpath_fc_ipv6"="1"
+if ! uci -q get turboacc.config.fastpath >/dev/null; then
+	kernel_ver="$(uname -r)"
+	if [ -e "/lib/modules/$kernel_ver/mtkhnat.ko" ]; then
+		fastpath="mediatek_hnat"
+	elif [ -e "/lib/modules/$kernel_ver/fast-classifier.ko" ]; then
+		fastpath="fast_classifier"
+	elif [ -e "/lib/modules/$kernel_ver/shortcut-fe-cm.ko" ]; then
+		fastpath="shortcut_fe_cm"
 	else
-		uci -q set "turboacc.config.fastpath_fc_ipv6"="0"
+		fastpath="disabled"
 	fi
-elif [ -e "/lib/modules/$kernel_ver/shortcut-fe-cm.ko" ]; then
-	uci -q set "turboacc.config.fastpath"="shortcut_fe_cm"
-else
-	uci -q set "turboacc.config.fastpath"="none"
+	uci -q set "turboacc.config.fastpath=$fastpath" || exit 1
 fi
 
+case "$(uci -q get turboacc.config.fastpath)" in
+mediatek_hnat)
+	set_default fastpath_mh_eth_hnat 1 || exit 1
+	# set_default fastpath_mh_eth_hnat_v6 1
+	# set_default fastpath_mh_eth_hnat_macvlan 0
+	set_default fastpath_mh_eth_hnat_bind_rate 30 || exit 1
+	# set_default fastpath_mh_eth_hnat_ppenum 2
+	;;
+fast_classifier)
+	set_default fastpath_fc_br 1 || exit 1
+	if [ -d "/proc/sys/net/ipv6" ]; then
+		set_default fastpath_fc_ipv6 1 || exit 1
+	else
+		set_default fastpath_fc_ipv6 0 || exit 1
+	fi
+	;;
+esac
+
+set_default tcpcca cubic || exit 1
 # uci -q set "turboacc.config.fullcone"="0"
 
-uci -q commit "turboacc"
+uci -q commit "turboacc" || exit 1
 
 uci -q batch <<-EOF >"/dev/null"
 	delete ucitrack.@turboacc[-1]
