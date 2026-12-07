@@ -350,8 +350,6 @@ end
 function mtwifi_cfg_setup(argv)
     local cfg = cjson.decode(argv)
 
-    utils.log2file("input = " .. inspect(cfg))
-
     local devname = cfg.device
     local dev = l1dat.devname_ridx[devname]
 
@@ -627,7 +625,6 @@ function mtwifi_cfg_setup(argv)
 
     local reinstall_wifidrv = false
     local cfg_diff = diff_cfg(dats_orig, dats)
-    utils.log2file("diff = " .. inspect(cfg_diff))
 
     save_profile(dats, profile)
 
