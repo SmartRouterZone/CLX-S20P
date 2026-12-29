@@ -1,0 +1,41 @@
+diff --git a/modules/luci-base/ucode/template/view.ut b/modules/luci-base/ucode/template/view.ut
+index a856284..54090ed 100644
+--- a/modules/luci-base/ucode/template/view.ut
++++ b/modules/luci-base/ucode/template/view.ut
+@@ -4,6 +4,9 @@
+ 	<div class="spinning">{{ _('Loading view…') }}</div>
+ 	<script>
+ 		L.require('ui').then(function(ui) {
++			{% if (view == 'network/dhcp'): %}
++			L.env.resource_version += '-{{ require("fs").stat("/www/luci-static/resources/view/network/dhcp.js")?.mtime ?? 0 }}';
++			{% endif %}
+ 			ui.instantiateView('{{ view }}');
+ 		});
+ 	</script>
+diff --git a/modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js b/modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js
+index 18a80c4..c4e135a 100644
+--- a/modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js
++++ b/modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js
+@@ -1220,6 +1220,22 @@ return view.extend({
+ 			_('Use the <em>Add</em> Button to add a new lease entry. The <em>MAC address</em> identifies the host, the <em>IPv4 address</em> specifies the fixed address to use, and the <em>Hostname</em> is assigned as a symbolic name to the requesting host. The optional <em>Lease time</em> can be used to set non-standard host-specific lease time, e.g. 12h, 3d or infinite.') + '<br /><br />' +
+ 			_('The tag construct filters which host directives are used; more than one tag can be provided, in this case the request must match all of them. Tagged directives are used in preference to untagged ones. Note that one of mac, duid or hostname still needs to be specified (can be a wildcard).'));
+ 
++		o.renderWidget = function(instance) {
++			const grid = Object.assign(new form.GridSection(this.map, 'host'), this.subsection);
++
++			grid.filter = function(section_id) {
++				const owner = uci.get('dhcp', section_id, 'instance');
++				return !owner || owner === instance;
++			};
++
++			grid.addModalOptions = function(section, section_id) {
++				if (this.map.addedSection === section_id)
++					uci.set('dhcp', section_id, 'instance', instance);
++			};
++
++			return grid.render();
++		};
++
+ 		ss = o.subsection;
+ 
+ 		ss.addremove = true;
