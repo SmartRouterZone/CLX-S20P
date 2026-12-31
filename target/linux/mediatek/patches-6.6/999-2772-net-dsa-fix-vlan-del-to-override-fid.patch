@@ -5,10 +5,10 @@ Subject: [PATCH] net-dsa-fix-vlan-del-to-override-fid
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 06f7a92..414b621 100644
+index 4e99859..1f0a0a9 100644
 --- a/drivers/net/dsa/mt7530.c
 +++ b/drivers/net/dsa/mt7530.c
-@@ -1706,7 +1706,7 @@
+@@ -1722,7 +1722,7 @@
  
  	if (new_members) {
  		val = IVL_MAC | VTAG_EN | PORT_MEM(new_members) |

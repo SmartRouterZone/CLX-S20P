@@ -8,7 +8,7 @@ Subject: [PATCH] net: pcs: mtk-lynxi: add autoneg off
  1 file changed, 30 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/net/pcs/pcs-mtk-lynxi.c b/drivers/net/pcs/pcs-mtk-lynxi.c
-index ed37399..9700145 100644
+index 8107e7d..7fddada 100644
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
 @@ -48,9 +48,9 @@
@@ -84,7 +84,7 @@ index ed37399..9700145 100644
  
  	/* Continuously repeat re-configuration sequence until link comes up */
  	if (!state->link) {
-@@ -254,8 +271,8 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -262,8 +278,8 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  
  	/* Update the sgmsys mode register */
  	regmap_update_bits(mpcs->regmap, SGMSYS_SGMII_MODE,

@@ -55,7 +55,7 @@ index ffd14d0..1ea213b 100644
  	SFP_QUIRK_F("FS", "SFP-10GM-T", sfp_fixup_rollball_wait4s),
  
  	// Fiberstore GPON-ONU-34-20BI can operate at 2500base-X, but report 1.2GBd
-@@ -2719,11 +2720,11 @@
+@@ -2738,11 +2739,11 @@
  		 * clear.  Probe for the PHY and check the LOS state.
  		 */
  		ret = sfp_sm_probe_for_phy(sfp);

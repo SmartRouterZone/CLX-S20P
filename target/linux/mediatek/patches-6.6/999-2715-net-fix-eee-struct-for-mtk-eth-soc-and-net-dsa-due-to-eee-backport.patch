@@ -1,6 +1,6 @@
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -5476,7 +5476,7 @@
+@@ -5480,7 +5480,7 @@
  	return 0;
  }
  
@@ -9,7 +9,7 @@
  {
  	struct mtk_mac *mac = netdev_priv(dev);
  	u32 reg;
-@@ -5496,7 +5496,7 @@
+@@ -5500,7 +5500,7 @@
  	return 0;
  }
  

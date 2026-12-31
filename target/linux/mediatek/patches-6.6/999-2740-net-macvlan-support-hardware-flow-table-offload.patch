@@ -8,7 +8,7 @@ Subject: [PATCH] net: macvlan: support hardware flow table offload
  1 file changed, 22 insertions(+)
 
 diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index e1a5010..a7c7527 100644
+index 62506b1..2255df6 100644
 --- a/drivers/net/macvlan.c
 +++ b/drivers/net/macvlan.c
 @@ -33,6 +33,11 @@
@@ -23,7 +23,7 @@ index e1a5010..a7c7527 100644
  #define MACVLAN_HASH_BITS	8
  #define MACVLAN_HASH_SIZE	(1<<MACVLAN_HASH_BITS)
  #define MACVLAN_DEFAULT_BC_QUEUE_LEN	1000
-@@ -1178,6 +1183,20 @@
+@@ -1180,6 +1185,20 @@
  
  	return vlan->lowerdev->ifindex;
  }
@@ -44,7 +44,7 @@ index e1a5010..a7c7527 100644
  
  static const struct ethtool_ops macvlan_ethtool_ops = {
  	.get_link		= ethtool_op_get_link,
-@@ -1213,6 +1232,9 @@
+@@ -1215,6 +1234,9 @@
  	.ndo_features_check	= passthru_features_check,
  	.ndo_hwtstamp_get	= macvlan_hwtstamp_get,
  	.ndo_hwtstamp_set	= macvlan_hwtstamp_set,

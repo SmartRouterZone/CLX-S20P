@@ -8,10 +8,10 @@ Subject: [PATCH] net: pcs: mtk-lynxi: add 1000BASEX autoneg
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/pcs/pcs-mtk-lynxi.c b/drivers/net/pcs/pcs-mtk-lynxi.c
-index 0cc2bed..88f797d 100644
+index 29639ee..e31385c 100644
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
-@@ -201,10 +201,10 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -209,10 +209,10 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  		sgm_mode |= SGMII_REMOTE_FAULT_DIS;
  
  	if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED) {

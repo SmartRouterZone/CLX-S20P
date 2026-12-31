@@ -9,7 +9,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add skb mark support for qos
 
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -6189,6 +6189,9 @@
+@@ -6193,6 +6193,9 @@
  	struct mtk_mac *mac = netdev_priv(dev);
  	unsigned int queue = 0;
  

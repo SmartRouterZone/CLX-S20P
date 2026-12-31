@@ -103,7 +103,7 @@ index 39338a6..bd0bfe7 100644
  	case SIOCGMIIPHY:
  	case SIOCGMIIREG:
  	case SIOCSMIIREG:
-@@ -6055,6 +6078,28 @@
+@@ -6059,6 +6082,28 @@
  			mtk_w32(eth, mtk_rss_indr_table(rss_params, i),
  				MTK_RSS_INDR_TABLE_DW(i));
  	}
@@ -132,7 +132,7 @@ index 39338a6..bd0bfe7 100644
  
  	return 0;
  }
-@@ -6136,6 +6181,7 @@
+@@ -6140,6 +6185,7 @@
  	.get_rxfh_indir_size	= mtk_get_rxfh_indir_size,
  	.get_rxfh		= mtk_get_rxfh,
  	.set_rxfh		= mtk_set_rxfh,

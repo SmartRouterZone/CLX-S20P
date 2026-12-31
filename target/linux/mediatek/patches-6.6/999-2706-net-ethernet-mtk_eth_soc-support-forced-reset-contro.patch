@@ -13,7 +13,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index ad4ff46..a0603e6 100644
+index 51bdc3f..d09a507 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 @@ -3426,7 +3426,8 @@
@@ -35,7 +35,7 @@ index ad4ff46..a0603e6 100644
  		schedule_work(&eth->pending_work);
  
  out:
-@@ -5181,6 +5182,7 @@
+@@ -5185,6 +5186,7 @@
  
  	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
  	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);

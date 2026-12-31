@@ -182,7 +182,7 @@ index 03e008f..b6b45ce 100644
  }
  
  static void mtk_prepare_for_reset(struct mtk_eth *eth)
-@@ -4796,6 +4815,7 @@
+@@ -4800,6 +4819,7 @@
  	.ndo_set_mac_address	= mtk_set_mac_address,
  	.ndo_validate_addr	= eth_validate_addr,
  	.ndo_eth_ioctl		= mtk_do_ioctl,
@@ -190,15 +190,15 @@ index 03e008f..b6b45ce 100644
  	.ndo_change_mtu		= mtk_change_mtu,
  	.ndo_tx_timeout		= mtk_tx_timeout,
  	.ndo_get_stats64        = mtk_get_stats64,
-@@ -5383,6 +5403,8 @@
- 				   "mediatek frame engine at 0x%08lx, irq %d\n",
- 				   eth->netdev[i]->base_addr, eth->irq[0]);
+@@ -5373,6 +5393,8 @@
+ 				goto err_deinit_ppe;
+ 		}
  	}
 +
 +	mtk_eth_debugfs_init(eth);
  
  	/* we run 2 devices on the same DMA ring so we need a dummy device
- 	 * for NAPI to work
+ 	 * for NAPI to work. Allocate it before registering the netdevs so a
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
 @@ -86,7 +86,7 @@

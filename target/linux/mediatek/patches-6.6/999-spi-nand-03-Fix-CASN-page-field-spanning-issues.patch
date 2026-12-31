@@ -1,6 +1,6 @@
 --- a/drivers/mtd/nand/spi/core.c
 +++ b/drivers/mtd/nand/spi/core.c
-@@ -1715,15 +1715,18 @@
+@@ -1733,15 +1733,18 @@
  				 struct nand_casn *casn)
  {
  	struct nand_device *nand = spinand_to_nand(spinand);

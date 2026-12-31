@@ -9,10 +9,10 @@ to in-band signaling auto-nego is not supported on MTK lynix PCS
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 44b2898..311a27a 100644
+index ca1b94c..2eae1dc 100644
 --- a/drivers/net/phy/sfp.c
 +++ b/drivers/net/phy/sfp.c
-@@ -571,6 +571,9 @@
+@@ -590,6 +590,9 @@
  
  	// OEM SFP-GE-T is a 1000Base-T module with broken TX_FAULT indicator
  	SFP_QUIRK_F("OEM", "SFP-GE-T", sfp_fixup_ignore_tx_fault),

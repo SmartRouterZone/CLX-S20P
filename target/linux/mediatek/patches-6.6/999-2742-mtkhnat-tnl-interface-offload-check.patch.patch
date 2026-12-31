@@ -1,8 +1,8 @@
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 2d37fdf..9283990 100644
+index 7bd26c3..25b60e1 100644
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -913,6 +913,7 @@
+@@ -915,6 +915,7 @@
  	DEV_PATH_DSA,
  	DEV_PATH_DSLITE,
  	DEV_PATH_6RD,

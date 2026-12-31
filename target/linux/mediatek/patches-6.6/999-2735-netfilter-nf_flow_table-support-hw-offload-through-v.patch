@@ -17,10 +17,10 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  2 files changed, 19 insertions(+)
 
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index b7f18ee..3968436 100644
+index 3061f1c..29e57f7 100644
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -1080,6 +1080,8 @@
+@@ -1082,6 +1082,8 @@
  	struct notifier_block *nb;
  };
  
@@ -29,7 +29,7 @@ index b7f18ee..3968436 100644
  /*
   * This structure defines the management hooks for network devices.
   * The following hooks can be defined; unless noted otherwise, they are
-@@ -1341,6 +1343,11 @@
+@@ -1346,6 +1348,11 @@
   *			     int nlflags)
   * int (*ndo_bridge_dellink)(struct net_device *dev, struct nlmsghdr *nlh,
   *			     u16 flags);
@@ -41,7 +41,7 @@ index b7f18ee..3968436 100644
   *
   * int (*ndo_change_carrier)(struct net_device *dev, bool new_carrier);
   *	Called to change device carrier. Soft-devices (like dummy, team, etc)
-@@ -1628,6 +1635,7 @@
+@@ -1640,6 +1647,7 @@
  	int			(*ndo_bridge_dellink)(struct net_device *dev,
  						      struct nlmsghdr *nlh,
  						      u16 flags);

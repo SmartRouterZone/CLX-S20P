@@ -10,10 +10,10 @@ Subject: [PATCH 3/3] 999-xHCI-03-usb-add-embedded-Host-feature-support.patch
  3 files changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 1ba3feb5e190..e00b9724661c 100644
+index 0a7fa1e50be9..6326bb4800b7 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -2519,6 +2519,8 @@
+@@ -2529,6 +2529,8 @@
  			if (err < 0)
  				dev_dbg(&udev->dev, "HNP fail, %d\n", err);
  		}
@@ -22,7 +22,7 @@ index 1ba3feb5e190..e00b9724661c 100644
  		return -ENOTSUPP;
  	}
  
-@@ -5025,9 +5027,11 @@
+@@ -5035,9 +5037,11 @@
  				goto fail;
  			}
  			if (maxp0 < 0) {

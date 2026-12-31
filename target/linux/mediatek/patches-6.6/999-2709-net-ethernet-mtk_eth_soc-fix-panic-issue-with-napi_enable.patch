@@ -29,7 +29,7 @@ the NAPI removal helper with the RSS and LRO patches below.
  static int mtk_free_dev(struct mtk_eth *eth)
  {
  	int i;
-@@ -5789,8 +5795,7 @@ err_deinit_ppe:
+@@ -5784,8 +5790,7 @@ err_deinit_ppe:
  	 */
  	cancel_work_sync(&eth->pending_work);
  	if (eth->dummy_dev) {
@@ -39,7 +39,7 @@ the NAPI removal helper with the RSS and LRO patches below.
  		free_netdev(eth->dummy_dev);
  	}
  	mtk_ppe_deinit(eth);
-@@ -5801,8 +5808,7 @@
+@@ -5826,8 +5831,7 @@
  	mtk_wed_exit();
  	mtk_hw_deinit(eth);
  
@@ -47,5 +47,5 @@ the NAPI removal helper with the RSS and LRO patches below.
 -	netif_napi_del(&eth->rx_napi);
 +	mtk_napi_del(eth);
  	mtk_cleanup(eth);
+ 	free_netdev(eth->dummy_dev);
  	mtk_mdio_cleanup(eth);
- 	mtk_release_all_muxes(eth);

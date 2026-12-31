@@ -9,7 +9,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: remove pextp reset
  2 files changed, 38 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 0da39e7..7237b9b 100644
+index 144d058..9a23eba 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 @@ -748,18 +748,6 @@
@@ -78,7 +78,7 @@ index 0da39e7..7237b9b 100644
  
  	return 0;
  }
-@@ -4855,17 +4829,6 @@
+@@ -4859,17 +4833,6 @@
  			dev_err(eth->dev, "cannot select USXGMII PCS, error %ld\n",
  				PTR_ERR(mac->usxgmii_pcs));
  			return PTR_ERR(mac->usxgmii_pcs);

@@ -6,7 +6,7 @@ Subject: [PATCH] net-ethernet-mtk_eth_soc-add-unregister-notifier
 
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -6662,6 +6662,20 @@
+@@ -6666,6 +6666,20 @@
  	return 0;
  }
  
@@ -27,7 +27,7 @@ Subject: [PATCH] net-ethernet-mtk_eth_soc-add-unregister-notifier
  static int mtk_probe(struct platform_device *pdev)
  {
  	struct resource *res = NULL, *res_sram;
-@@ -7055,6 +7069,7 @@
+@@ -7078,6 +7092,7 @@
  	mtk_release_all_muxes(eth);
  	mtk_mdio_cleanup(eth);
  err_free_dev:

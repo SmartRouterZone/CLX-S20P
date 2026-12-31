@@ -171,7 +171,7 @@ cat /sys/kernel/debug/mtketh/qdma_pppq
  	} else
  		queue = mac->id;
  
-@@ -6190,13 +6243,15 @@
+@@ -6194,13 +6247,15 @@
  			    struct net_device *sb_dev)
  {
  	struct mtk_mac *mac = netdev_priv(dev);

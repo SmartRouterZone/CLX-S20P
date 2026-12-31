@@ -71,7 +71,7 @@ index b4b05bf..6c951af 100644
  EXPORT_SYMBOL_GPL(sfp_parse_support);
 --- a/drivers/net/phy/sfp.c
 +++ b/drivers/net/phy/sfp.c
-@@ -585,7 +585,7 @@
+@@ -604,7 +604,7 @@
  	return !strncmp(qs, str, len);
  }
  
@@ -80,7 +80,7 @@ index b4b05bf..6c951af 100644
  {
  	const struct sfp_quirk *q;
  	unsigned int i;
-@@ -596,8 +596,14 @@
+@@ -615,8 +615,14 @@
  
  	for (i = 0, q = sfp_quirks; i < ARRAY_SIZE(sfp_quirks); i++, q++)
  		if (sfp_match(q->vendor, id->base.vendor_name, vs) &&
@@ -96,7 +96,7 @@ index b4b05bf..6c951af 100644
  
  	return NULL;
  }
-@@ -1719,14 +1725,14 @@
+@@ -1738,14 +1744,14 @@
  /* Helpers */
  static void sfp_module_tx_disable(struct sfp *sfp)
  {
@@ -113,7 +113,7 @@ index b4b05bf..6c951af 100644
  		sfp->state & SFP_F_TX_DISABLE ? 1 : 0, 0);
  	sfp_mod_state(sfp, SFP_F_TX_DISABLE, 0);
  }
-@@ -1835,7 +1841,8 @@
+@@ -1854,7 +1860,8 @@
  static int sfp_sm_probe_phy(struct sfp *sfp, int addr, bool is_c45)
  {
  	struct phy_device *phy;
@@ -123,7 +123,7 @@ index b4b05bf..6c951af 100644
  
  	phy = get_phy_device(sfp->i2c_mii, addr, is_c45);
  	if (phy == ERR_PTR(-ENODEV))
-@@ -1855,6 +1862,30 @@
+@@ -1874,6 +1881,30 @@
  			ERR_PTR(err));
  		return err;
  	}
@@ -154,7 +154,7 @@ index b4b05bf..6c951af 100644
  
  	err = sfp_add_phy(sfp->sfp_bus, phy);
  	if (err) {
-@@ -1938,6 +1969,9 @@
+@@ -1957,6 +1988,9 @@
  
  static int sfp_sm_add_mdio_bus(struct sfp *sfp)
  {
@@ -164,7 +164,7 @@ index b4b05bf..6c951af 100644
  	if (sfp->mdio_protocol != MDIO_I2C_NONE)
  		return sfp_i2c_mdiobus_create(sfp);
  
-@@ -2404,7 +2438,7 @@
+@@ -2423,7 +2457,7 @@
  	else
  		sfp->mdio_protocol = MDIO_I2C_NONE;
  
@@ -173,7 +173,7 @@ index b4b05bf..6c951af 100644
  
  	mutex_lock(&sfp->st_mutex);
  	/* Initialise state bits to use from hardware */
-@@ -2757,7 +2791,7 @@
+@@ -2776,7 +2810,7 @@
  
  static void __sfp_sm_event(struct sfp *sfp, unsigned int event)
  {
@@ -182,7 +182,7 @@ index b4b05bf..6c951af 100644
  		mod_state_to_str(sfp->sm_mod_state),
  		dev_state_to_str(sfp->sm_dev_state),
  		sm_state_to_str(sfp->sm_state),
-@@ -2767,7 +2801,7 @@
+@@ -2786,7 +2820,7 @@
  	sfp_sm_module(sfp, event);
  	sfp_sm_main(sfp, event);
  

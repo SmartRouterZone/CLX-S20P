@@ -9,7 +9,7 @@
  	u8 rgmii_ctrl = 0, reg = 0, off;
  	bool tx_pause = false;
  	bool rx_pause = false;
-@@ -2280,10 +2280,10 @@
+@@ -2284,10 +2284,10 @@
  }
  EXPORT_SYMBOL(b53_eee_init);
  
@@ -23,8 +23,8 @@
 +	struct ethtool_keee *p = &dev->ports[port].eee;
  	u16 reg;
  
- 	if (is5325(dev) || is5365(dev))
-@@ -2297,10 +2297,10 @@
+ 	if (is5325(dev) || is5365(dev) || is63xx(dev))
+@@ -2301,10 +2301,10 @@
  }
  EXPORT_SYMBOL(b53_get_mac_eee);
  
@@ -37,7 +37,7 @@
 +	struct b53_device *dev = ds->priv;
 +	struct ethtool_keee *p = &dev->ports[port].eee;
  
- 	if (is5325(dev) || is5365(dev))
+ 	if (is5325(dev) || is5365(dev) || is63xx(dev))
  		return -EOPNOTSUPP;
 --- a/drivers/net/dsa/b53/b53_priv.h
 +++ b/drivers/net/dsa/b53/b53_priv.h
@@ -93,7 +93,7 @@
  	int ret;
 --- a/drivers/net/dsa/mt7530.c
 +++ b/drivers/net/dsa/mt7530.c
-@@ -3047,7 +3047,7 @@
+@@ -3059,7 +3059,7 @@
  }
  
  static int mt753x_get_mac_eee(struct dsa_switch *ds, int port,
@@ -102,7 +102,7 @@
  {
  	struct mt7530_priv *priv = ds->priv;
  	u32 eeecr = mt7530_read(priv, MT753X_PMEEECR_P(port));
-@@ -3059,7 +3059,7 @@
+@@ -3071,7 +3071,7 @@
  }
  
  static int mt753x_set_mac_eee(struct dsa_switch *ds, int port,
@@ -152,7 +152,7 @@
  	return 0;
 --- a/drivers/net/dsa/qca/qca8k.h
 +++ b/drivers/net/dsa/qca/qca8k.h
-@@ -518,8 +518,8 @@
+@@ -519,8 +519,8 @@
  int qca8k_get_sset_count(struct dsa_switch *ds, int port, int sset);
  
  /* Common eee function */
@@ -296,7 +296,7 @@
  		DP(BNX2X_MSG_ETHTOOL,
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -9621,10 +9621,10 @@
+@@ -9692,10 +9692,10 @@
  
  	bp->phy_flags = resp->flags | (le16_to_cpu(resp->flags2) << 8);
  	if (resp->flags & PORT_PHY_QCAPS_RESP_FLAGS_EEE_SUPPORTED) {
@@ -309,7 +309,7 @@
  		bp->lpi_tmr_lo = le32_to_cpu(resp->tx_lpi_timer_low) &
  				 PORT_PHY_QCAPS_RESP_TX_LPI_TIMER_LOW_MASK;
  		bp->lpi_tmr_hi = le32_to_cpu(resp->valid_tx_lpi_timer_high) &
-@@ -9727,7 +9727,7 @@
+@@ -9798,7 +9798,7 @@
  	link_info->module_status = resp->module_status;
  
  	if (bp->phy_flags & BNXT_PHY_FL_EEE_CAP) {
@@ -318,7 +318,7 @@
  		u16 fw_speeds;
  
  		eee->eee_active = 0;
-@@ -9736,7 +9736,7 @@
+@@ -9807,7 +9807,7 @@
  			eee->eee_active = 1;
  			fw_speeds = le16_to_cpu(
  				resp->link_partner_adv_eee_link_speed_mask);
@@ -327,7 +327,7 @@
  				_bnxt_fw_to_ethtool_adv_spds(fw_speeds, 0);
  		}
  
-@@ -9747,7 +9747,7 @@
+@@ -9818,7 +9818,7 @@
  				eee->eee_enabled = 1;
  
  			fw_speeds = le16_to_cpu(resp->adv_eee_link_speed_mask);
@@ -336,7 +336,7 @@
  				_bnxt_fw_to_ethtool_adv_spds(fw_speeds, 0);
  
  			if (resp->eee_config_phy_addr &
-@@ -9921,7 +9921,7 @@
+@@ -9992,7 +9992,7 @@
  static void bnxt_hwrm_set_eee(struct bnxt *bp,
  			      struct hwrm_port_phy_cfg_input *req)
  {
@@ -345,7 +345,7 @@
  
  	if (eee->eee_enabled) {
  		u16 eee_speeds;
-@@ -9933,7 +9933,7 @@
+@@ -10004,7 +10004,7 @@
  			flags |= PORT_PHY_CFG_REQ_FLAGS_EEE_TX_LPI_DISABLE;
  
  		req->flags |= cpu_to_le32(flags);
@@ -354,7 +354,7 @@
  		req->eee_link_speed_mask = cpu_to_le16(eee_speeds);
  		req->tx_lpi_timer = cpu_to_le32(eee->tx_lpi_timer);
  	} else {
-@@ -10361,7 +10361,7 @@
+@@ -10432,7 +10432,7 @@
  
  static bool bnxt_eee_config_ok(struct bnxt *bp)
  {
@@ -363,7 +363,7 @@
  	struct bnxt_link_info *link_info = &bp->link_info;
  
  	if (!(bp->phy_flags & BNXT_PHY_FL_EEE_CAP))
-@@ -10375,8 +10375,8 @@
+@@ -10446,8 +10446,8 @@
  			eee->eee_enabled = 0;
  			return false;
  		}
@@ -376,7 +376,7 @@
  	}
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -2144,7 +2144,7 @@
+@@ -2146,7 +2146,7 @@
  	 */
  	struct mutex		link_lock;
  	struct bnxt_link_info	link_info;
@@ -450,7 +450,7 @@
  }
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -1342,10 +1342,10 @@
+@@ -1345,10 +1345,10 @@
  	priv->eee.tx_lpi_enabled = tx_lpi_enabled;
  }
  
@@ -463,7 +463,7 @@
  
  	if (GENET_IS_V1(priv))
  		return -EOPNOTSUPP;
-@@ -1361,10 +1361,10 @@
+@@ -1364,10 +1364,10 @@
  	return phy_ethtool_get_eee(dev->phydev, e);
  }
  
@@ -478,7 +478,7 @@
  		return -EOPNOTSUPP;
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-@@ -662,7 +662,7 @@
+@@ -664,7 +664,7 @@
  
  	struct bcmgenet_mib_counters mib;
  
@@ -724,7 +724,7 @@
  	return 0;
 --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
 +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-@@ -2190,7 +2190,7 @@
+@@ -2195,7 +2195,7 @@
  	}
  }
  
@@ -733,7 +733,7 @@
  {
  	struct e1000_adapter *adapter = netdev_priv(netdev);
  	struct e1000_hw *hw = &adapter->hw;
-@@ -2227,16 +2227,16 @@
+@@ -2232,16 +2232,16 @@
  	ret_val = e1000_read_emi_reg_locked(hw, cap_addr, &phy_data);
  	if (ret_val)
  		goto release;
@@ -753,7 +753,7 @@
  
  	/* EEE PCS Status */
  	ret_val = e1000_read_emi_reg_locked(hw, pcs_stat_addr, &phy_data);
-@@ -2266,11 +2266,11 @@
+@@ -2271,11 +2271,11 @@
  	return ret_val;
  }
  
@@ -767,7 +767,7 @@
  	s32 ret_val;
  
  	ret_val = e1000e_get_eee(netdev, &eee_curr);
-@@ -2287,12 +2287,12 @@
+@@ -2292,12 +2292,12 @@
  		return -EINVAL;
  	}
  
@@ -1327,7 +1327,7 @@
  	struct cpsw_common *cpsw = priv->cpsw;
 --- a/drivers/net/ethernet/ti/cpsw_priv.h
 +++ b/drivers/net/ethernet/ti/cpsw_priv.h
-@@ -496,8 +496,8 @@
+@@ -497,8 +497,8 @@
  			    struct ethtool_link_ksettings *ecmd);
  int cpsw_set_link_ksettings(struct net_device *ndev,
  			    const struct ethtool_link_ksettings *ecmd);
@@ -1587,7 +1587,7 @@
  {
  	struct usbnet *dev = netdev_priv(net);
  	struct ax88179_data *priv = dev->driver_priv;
-@@ -1590,7 +1590,7 @@
+@@ -1592,7 +1592,7 @@
  	u16 *tmp16;
  	u8 *tmp;
  	struct ax88179_data *ax179_data = dev->driver_priv;
@@ -1596,7 +1596,7 @@
  
  	tmp16 = (u16 *)buf;
  	tmp = (u8 *)buf;
-@@ -1666,7 +1666,7 @@
+@@ -1668,7 +1668,7 @@
  	ax88179_disable_eee(dev);
  
  	ax88179_ethtool_get_eee(dev, &eee_data);
@@ -1607,7 +1607,7 @@
  	/* Restart autoneg */
 --- a/drivers/net/usb/lan78xx.c
 +++ b/drivers/net/usb/lan78xx.c
-@@ -1838,7 +1838,7 @@
+@@ -1841,7 +1841,7 @@
  	return ret;
  }
  
@@ -1616,7 +1616,7 @@
  {
  	struct lan78xx_net *dev = netdev_priv(net);
  	struct phy_device *phydev = net->phydev;
-@@ -1876,7 +1876,7 @@
+@@ -1879,7 +1879,7 @@
  	return ret;
  }
  
@@ -1795,7 +1795,7 @@
  	int	(*get_eeprom_len)(struct dsa_switch *ds);
 --- a/net/ethtool/common.c
 +++ b/net/ethtool/common.c
-@@ -706,3 +706,8 @@
+@@ -710,3 +710,8 @@
  	}
  }
  EXPORT_SYMBOL_GPL(ethtool_forced_speed_maps_init);

@@ -10,7 +10,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  2 files changed, 174 insertions(+), 81 deletions(-)
 
 diff --git a/drivers/net/pcs/pcs-mtk-lynxi.c b/drivers/net/pcs/pcs-mtk-lynxi.c
-index 1b44735..d03102a 100644
+index 1c93b5b..459b41f 100644
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
 @@ -26,6 +26,7 @@
@@ -115,7 +115,7 @@ index 1b44735..d03102a 100644
  		phylink_mii_c22_pcs_decode_state(state, bmsr, FIELD_GET(SGMII_LPA, adv));
  	} else {
  		state->link = !!(bmsr & BMSR_LSTATUS);
-@@ -177,13 +158,38 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
+@@ -184,13 +162,38 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
  			state->duplex = DUPLEX_FULL;
  	}
  
@@ -159,7 +159,7 @@ index 1b44735..d03102a 100644
  {
  	if (!mpcs->rstc)
  		return;
-@@ -235,54 +237,60 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -242,54 +245,60 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  		trxbuf_thr = 0x2111;
  	}
  
@@ -258,7 +258,7 @@ index 1b44735..d03102a 100644
  
  	/* Update the sgmsys mode register */
  	regmap_update_bits(mpcs->regmap, SGMSYS_SGMII_MODE,
-@@ -308,8 +316,9 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -315,8 +324,9 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  	regmap_write(mpcs->regmap, SGMSYS_QPHY_PWR_STATE_CTRL, 0);
  
  	/* Setup PMA/PMD */
@@ -270,7 +270,7 @@ index 1b44735..d03102a 100644
  
  	return changed || mode_changed;
  }
-@@ -318,7 +327,9 @@ static void mtk_pcs_lynxi_restart_an(struct phylink_pcs *pcs)
+@@ -325,7 +335,9 @@ static void mtk_pcs_lynxi_restart_an(struct phylink_pcs *pcs)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
  
@@ -280,7 +280,7 @@ index 1b44735..d03102a 100644
  }
  
  static void mtk_pcs_lynxi_link_up(struct phylink_pcs *pcs,
-@@ -327,8 +338,20 @@ static void mtk_pcs_lynxi_link_up(struct phylink_pcs *pcs,
+@@ -334,8 +346,20 @@ static void mtk_pcs_lynxi_link_up(struct phylink_pcs *pcs,
  				  int duplex)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
@@ -301,7 +301,7 @@ index 1b44735..d03102a 100644
  	if (neg_mode != PHYLINK_PCS_NEG_INBAND_ENABLED) {
  		/* Force the speed and duplex setting */
  		if (speed == SPEED_10)
-@@ -341,12 +364,36 @@ static void mtk_pcs_lynxi_link_up(struct phylink_pcs *pcs,
+@@ -348,12 +372,36 @@ static void mtk_pcs_lynxi_link_up(struct phylink_pcs *pcs,
  		if (duplex != DUPLEX_FULL)
  			sgm_mode |= SGMII_DUPLEX_HALF;
  
@@ -338,7 +338,7 @@ index 1b44735..d03102a 100644
  static int mtk_pcs_lynxi_enable(struct phylink_pcs *pcs)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
-@@ -359,6 +406,9 @@ static int mtk_pcs_lynxi_enable(struct phylink_pcs *pcs)
+@@ -366,6 +414,9 @@ static int mtk_pcs_lynxi_enable(struct phylink_pcs *pcs)
  	if (mpcs->xfi_tphy)
  		phy_power_on(mpcs->xfi_tphy);
  
@@ -348,7 +348,7 @@ index 1b44735..d03102a 100644
  	return 0;
  }
  
-@@ -366,6 +416,8 @@ static void mtk_pcs_lynxi_disable(struct phylink_pcs *pcs)
+@@ -373,6 +424,8 @@ static void mtk_pcs_lynxi_disable(struct phylink_pcs *pcs)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
  
@@ -357,7 +357,7 @@ index 1b44735..d03102a 100644
  	regmap_set_bits(mpcs->regmap, SGMSYS_QPHY_PWR_STATE_CTRL, SGMII_PHYA_PWD);
  
  	if (mpcs->sgmii_tx && mpcs->sgmii_rx) {
-@@ -434,6 +486,9 @@ static struct phylink_pcs *mtk_pcs_lynxi_init(struct device *dev, struct regmap
+@@ -441,6 +494,9 @@ static struct phylink_pcs *mtk_pcs_lynxi_init(struct device *dev, struct regmap
  	mpcs->pcs.neg_mode = true;
  	mpcs->pcs.poll = true;
  	mpcs->interface = PHY_INTERFACE_MODE_NA;

@@ -14,7 +14,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 305689e..7227213 100644
+index d0fd84c..1c44077 100644
 --- a/drivers/net/phy/sfp.c
 +++ b/drivers/net/phy/sfp.c
 @@ -156,7 +156,7 @@
@@ -26,7 +26,7 @@ index 305689e..7227213 100644
  	GPIOD_IN,
  	GPIOD_IN,
  	GPIOD_ASIS,
-@@ -609,7 +609,7 @@
+@@ -628,7 +628,7 @@
  	unsigned int i, state, v;
  
  	for (i = state = 0; i < GPIO_MAX; i++) {
@@ -35,7 +35,7 @@ index 305689e..7227213 100644
  			continue;
  
  		v = gpiod_get_value_cansleep(sfp->gpio[i]);
-@@ -3108,7 +3108,7 @@
+@@ -3127,7 +3127,7 @@
  	}
  
  	for (i = 0; i < GPIO_MAX; i++) {

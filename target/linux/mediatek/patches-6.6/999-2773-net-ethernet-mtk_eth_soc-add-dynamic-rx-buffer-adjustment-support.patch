@@ -146,7 +146,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add dynamic rx buffer adjustment
  	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
  		mtk_ppe_update_mtu(eth->ppe[i], max_mtu);
  
-@@ -6558,6 +6576,8 @@
+@@ -6562,6 +6580,8 @@
  	eth->netdev[id]->irq = eth->irq_fe[0];
  	eth->netdev[id]->dev.of_node = np;
  
@@ -155,7 +155,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add dynamic rx buffer adjustment
  	if (MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA)) {
  		mac->device_notifier.notifier_call = mtk_device_event;
  		register_netdevice_notifier(&mac->device_notifier);
-@@ -7053,6 +7073,8 @@
+@@ -7066,6 +7086,8 @@
  				   "mediatek frame engine at 0x%08lx, irq %d\n",
  				   eth->netdev[i]->base_addr, eth->irq_fe[0]);
  	}

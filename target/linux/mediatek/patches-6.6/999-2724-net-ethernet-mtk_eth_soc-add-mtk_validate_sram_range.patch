@@ -193,7 +193,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  	}
  }
  
-@@ -6416,11 +6437,18 @@
+@@ -6420,11 +6441,18 @@
  		 * functions to read from or write to SRAM.
  		 */
  		if (mtk_is_netsys_v3_or_greater(eth)) {
@@ -212,7 +212,7 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  		}
  	}
  
-@@ -6507,9 +6535,9 @@
+@@ -6511,9 +6539,9 @@
  					err = -EINVAL;
  					goto err_destroy_sgmii;
  				}

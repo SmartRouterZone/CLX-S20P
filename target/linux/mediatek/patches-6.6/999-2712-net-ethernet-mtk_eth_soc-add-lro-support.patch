@@ -375,7 +375,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  }
  
  static int mtk_free_dev(struct mtk_eth *eth)
-@@ -4996,7 +5155,7 @@
+@@ -5000,7 +5159,7 @@
  	switch (cmd->cmd) {
  	case ETHTOOL_GRXRINGS:
  		if (dev->hw_features & NETIF_F_LRO) {
@@ -384,7 +384,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  			ret = 0;
  		} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_RSS)) {
  			cmd->data = MTK_RX_RSS_NUM;
-@@ -5966,6 +6125,18 @@
+@@ -5970,6 +6129,18 @@
  						goto err_free_dev;
  				}
  			}
@@ -403,7 +403,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  		} else {
  			err = devm_request_irq(eth->dev, eth->irq_fe[2],
  					       mtk_handle_irq_rx, 0,
-@@ -6037,6 +6208,13 @@
+@@ -6050,6 +6221,13 @@
  		for (i = 1; i < MTK_RX_RSS_NUM; i++)
  			netif_napi_add(eth->dummy_dev, &eth->rx_napi[MTK_RSS_RING(i)].napi,
  				       mtk_napi_rx);
@@ -417,7 +417,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  	}
  
  	for (i = 0; i < MTK_MAX_DEVS; i++) {
-@@ -6267,7 +6445,7 @@
+@@ -6291,7 +6469,7 @@
  	},
  	.rx = {
  		.desc_size = sizeof(struct mtk_rx_dma),
@@ -426,7 +426,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  		.dma_max_len = MTK_TX_DMA_BUF_LEN,
  		.dma_len_offset = 16,
  		.dma_size = MTK_DMA_SIZE(512),
-@@ -6297,7 +6475,7 @@
+@@ -6321,7 +6499,7 @@
  	},
  	.rx = {
  		.desc_size = sizeof(struct mtk_rx_dma),

@@ -8,10 +8,10 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: fix spurious MDIO timeout using rea
  1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 21ce998..ec92a02 100644
+index b74c2df..f79b4a5 100644
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -355,18 +355,19 @@ u32 mtk_m32(struct mtk_eth *eth, u32 mask, u32 set, unsigned int reg)
+@@ -356,18 +356,19 @@ u32 mtk_m32(struct mtk_eth *eth, u32 mask, u32 set, unsigned int reg)
  
  static int mtk_mdio_busy_wait(struct mtk_eth *eth)
  {

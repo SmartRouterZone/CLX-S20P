@@ -59,8 +59,8 @@ Subject: [PATCH] 999-2733-add-netlink-support-for-dsa
  }
  
  static void
-@@ -235,6 +249,7 @@
- 			ret);
+@@ -237,6 +251,7 @@
+ 	}
  
  	mt7530_remove_common(priv);
 +	mt7530_nl_exit();
@@ -140,7 +140,7 @@ Subject: [PATCH] 999-2733-add-netlink-support-for-dsa
  			int regnum)
  {
  	u32 reg, val;
-@@ -612,8 +609,7 @@
+@@ -616,8 +613,7 @@
  	return ret;
  }
  
@@ -150,7 +150,7 @@ Subject: [PATCH] 999-2733-add-netlink-support-for-dsa
  			 int regnum, u16 data)
  {
  	u32 val, reg;
-@@ -656,8 +652,7 @@
+@@ -664,8 +660,7 @@
  	return ret;
  }
  
@@ -160,7 +160,7 @@ Subject: [PATCH] 999-2733-add-netlink-support-for-dsa
  {
  	int ret;
  	u32 val;
-@@ -690,8 +685,7 @@
+@@ -700,8 +695,7 @@
  	return ret;
  }
  

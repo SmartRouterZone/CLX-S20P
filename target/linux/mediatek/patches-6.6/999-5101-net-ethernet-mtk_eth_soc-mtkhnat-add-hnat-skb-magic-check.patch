@@ -1,6 +1,6 @@
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1925,6 +1925,13 @@
+@@ -1926,6 +1926,13 @@
  	txd = itxd;
  	txd_pdma = qdma_to_pdma(ring, txd);
  

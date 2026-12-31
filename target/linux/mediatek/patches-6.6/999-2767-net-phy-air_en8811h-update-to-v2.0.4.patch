@@ -12,10 +12,10 @@ Subject: [PATCH] net: phy: air_en8811h: update to v2.0.4
  create mode 100644 drivers/net/phy/air_en8811h.h
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 8474099..427f754 100644
+index c4772f1..6770d47 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -565,6 +565,7 @@
+@@ -566,6 +566,7 @@
  {
  	return !clk ? 0 : clk->core->enable_count;
  }

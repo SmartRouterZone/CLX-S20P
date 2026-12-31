@@ -11,7 +11,7 @@ This parameter will strongly affect the peak throughput of the SW path.
 
 --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -6615,19 +6615,22 @@
+@@ -6628,19 +6628,22 @@
  		goto err_unreg_netdev;
  	}
  

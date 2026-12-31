@@ -69,7 +69,7 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add 9k jumbo frame support
  
  	if (mtk_is_netsys_v2_or_greater(eth))
  		return 0;
-@@ -6304,7 +6316,6 @@
+@@ -6308,7 +6320,6 @@
  
  	eth->netdev[id]->irq = eth->irq_fe[0];
  	eth->netdev[id]->dev.of_node = np;

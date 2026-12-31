@@ -76,7 +76,7 @@ index ec2fbd1..f361b52 100644
  #include <linux/nsproxy.h>
  #include <net/net_namespace.h>
  #include <net/netns/generic.h>
-@@ -1003,9 +1008,37 @@
+@@ -1000,9 +1005,37 @@
  	return 0;
  }
  

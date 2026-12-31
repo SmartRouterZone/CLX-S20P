@@ -139,7 +139,7 @@
  
  	return 0;
  }
-@@ -6794,6 +6826,7 @@
+@@ -6798,6 +6830,7 @@
  		};
  	}
  
@@ -147,7 +147,7 @@
  	if (eth->soc->offload_version) {
  		u8 ppe_num = eth->soc->ppe_num;
  
-@@ -6814,6 +6847,7 @@
+@@ -6818,6 +6851,7 @@
  				goto err_deinit_ppe;
  		}
  	}

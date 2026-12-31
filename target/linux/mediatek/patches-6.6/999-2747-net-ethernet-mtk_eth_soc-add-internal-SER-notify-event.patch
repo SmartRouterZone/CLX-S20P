@@ -219,7 +219,7 @@ index 013945a..39338a6 100644
  
  	clear_bit(MTK_RESETTING, &eth->state);
  
-@@ -6971,6 +7041,9 @@
+@@ -6984,6 +7054,9 @@
  	}
  
  	platform_set_drvdata(pdev, eth);

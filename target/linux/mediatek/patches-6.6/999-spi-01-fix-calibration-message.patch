@@ -1,6 +1,6 @@
 --- a/drivers/mtd/nand/spi/core.c
 +++ b/drivers/mtd/nand/spi/core.c
-@@ -1293,7 +1293,7 @@
+@@ -1311,7 +1311,7 @@
  
  	ret = spi_mem_do_calibration(spinand->spimem, spinand_cal_read, spinand);
  	if (ret)
@@ -11,7 +11,7 @@
  	if (ret)
 --- a/drivers/spi/spi.c
 +++ b/drivers/spi/spi.c
-@@ -1436,7 +1436,9 @@
+@@ -1435,7 +1435,9 @@
  			dev_info(&spi->dev, "calibration result: 0x%x", *target->cal_item);
  		} else {
  			*target->cal_item = origin;

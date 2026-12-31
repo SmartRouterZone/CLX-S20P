@@ -8,7 +8,7 @@ Subject: [PATCH] net: pcs: mtk-lynxi: add pextp reset
  1 file changed, 37 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/pcs/pcs-mtk-lynxi.c b/drivers/net/pcs/pcs-mtk-lynxi.c
-index 4028c7b..0cc2bed 100644
+index 1422401..29639ee 100644
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
 @@ -15,6 +15,7 @@
@@ -44,9 +44,9 @@ index 4028c7b..0cc2bed 100644
  static struct mtk_pcs_lynxi *pcs_to_mtk_pcs_lynxi(struct phylink_pcs *pcs)
  {
  	return container_of(pcs, struct mtk_pcs_lynxi, pcs);
-@@ -146,6 +155,11 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
+@@ -154,6 +163,11 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
+ 	}
  
- 	regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv);
  	phylink_mii_c22_pcs_decode_state(state, bmsr, FIELD_GET(SGMII_LPA, adv));
 +
 +	/* Continuously repeat re-configuration sequence until link comes up */
@@ -56,7 +56,7 @@ index 4028c7b..0cc2bed 100644
  }
  
  static void mtk_sgmii_reset(struct mtk_pcs_lynxi *mpcs)
-@@ -193,7 +207,7 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -201,7 +215,7 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  			bmcr = BMCR_ANENABLE;
  	}
  
@@ -65,7 +65,7 @@ index 4028c7b..0cc2bed 100644
  		link_timer = phylink_get_link_timer_ns(interface);
  		if (link_timer < 0)
  			return link_timer;
-@@ -203,6 +217,9 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -211,6 +225,9 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  				SGMII_PHYA_PWD);
  
  		/* Reset SGMII PCS state */
@@ -75,7 +75,7 @@ index 4028c7b..0cc2bed 100644
  		mtk_sgmii_reset(mpcs);
  		regmap_set_bits(mpcs->regmap, SGMSYS_RESERVED_0,
  				SGMII_SW_RESET);
-@@ -226,6 +243,8 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -234,6 +251,8 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  			     SGMII_LINK_TIMER_VAL(link_timer));
  
  		mpcs->interface = interface;
@@ -84,7 +84,7 @@ index 4028c7b..0cc2bed 100644
  		mode_changed = true;
  	}
  
-@@ -254,6 +273,10 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+@@ -262,6 +281,10 @@ static int mtk_pcs_lynxi_config(struct phylink_pcs *pcs, unsigned int neg_mode,
  	usleep_range(50, 100);
  	regmap_write(mpcs->regmap, SGMSYS_QPHY_PWR_STATE_CTRL, 0);
  
@@ -95,7 +95,7 @@ index 4028c7b..0cc2bed 100644
  	return changed || mode_changed;
  }
  
-@@ -299,6 +322,9 @@ static int mtk_pcs_lynxi_enable(struct phylink_pcs *pcs)
+@@ -307,6 +330,9 @@ static int mtk_pcs_lynxi_enable(struct phylink_pcs *pcs)
  		clk_prepare_enable(mpcs->sgmii_tx);
  	}
  
@@ -105,7 +105,7 @@ index 4028c7b..0cc2bed 100644
  	return 0;
  }
  
-@@ -314,6 +340,9 @@ static void mtk_pcs_lynxi_disable(struct phylink_pcs *pcs)
+@@ -322,6 +348,9 @@ static void mtk_pcs_lynxi_disable(struct phylink_pcs *pcs)
  	}
  
  	mpcs->interface = PHY_INTERFACE_MODE_NA;
@@ -115,7 +115,7 @@ index 4028c7b..0cc2bed 100644
  }
  
  static const struct phylink_pcs_ops mtk_pcs_lynxi_ops = {
-@@ -430,6 +459,13 @@ static int mtk_pcs_lynxi_probe(struct platform_device *pdev)
+@@ -438,6 +467,13 @@ static int mtk_pcs_lynxi_probe(struct platform_device *pdev)
  	if (IS_ERR(mpcs->sgmii_tx))
  		return PTR_ERR(mpcs->sgmii_tx);
  

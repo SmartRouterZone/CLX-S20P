@@ -9,10 +9,10 @@ Signed-off-by: Bo-Cun Chen <bc-bocun.chen@mediatek.com>
  1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/pcs/pcs-mtk-lynxi.c b/drivers/net/pcs/pcs-mtk-lynxi.c
-index 88f797d..ed37399 100644
+index e31385c..8107e7d 100644
 --- a/drivers/net/pcs/pcs-mtk-lynxi.c
 +++ b/drivers/net/pcs/pcs-mtk-lynxi.c
-@@ -442,9 +442,12 @@ static int mtk_pcs_lynxi_probe(struct platform_device *pdev)
+@@ -450,9 +450,12 @@ static int mtk_pcs_lynxi_probe(struct platform_device *pdev)
  	if (of_property_read_bool(np->parent, "mediatek,pnswap"))
  		flags |= MTK_SGMII_FLAG_PN_SWAP;
  
@@ -28,7 +28,7 @@ index 88f797d..ed37399 100644
  
  	reset_control_deassert(mpcs->rstc);
  	mpcs->sgmii_sel = devm_clk_get_enabled(dev, "sgmii_sel");
-@@ -500,6 +503,7 @@ static int mtk_pcs_lynxi_remove(struct platform_device *pdev)
+@@ -508,6 +511,7 @@ static int mtk_pcs_lynxi_remove(struct platform_device *pdev)
  }
  
  static const struct of_device_id mtk_pcs_lynxi_of_match[] = {

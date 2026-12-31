@@ -5,10 +5,10 @@ Subject: [PATCH] 999-2756-net-dsa-change-mt753x-agetime-setting-method
  1 file changed, 7 insertions(+), 32 deletions(-)
 
 diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index f35304a..6281cc7 100644
+index 8b9c587..4e99859 100644
 --- a/drivers/net/dsa/mt7530.c
 +++ b/drivers/net/dsa/mt7530.c
-@@ -799,39 +799,14 @@ mt7530_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
+@@ -811,39 +811,14 @@ mt7530_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
  {
  	struct mt7530_priv *priv = ds->priv;
  	unsigned int secs = msecs / 1000;

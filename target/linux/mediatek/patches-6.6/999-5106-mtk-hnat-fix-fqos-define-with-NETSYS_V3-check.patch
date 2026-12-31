@@ -1,6 +1,6 @@
 --- a/drivers/net/ethernet/mediatek/mtk_hnat/hnat_nf_hook.c
 +++ b/drivers/net/ethernet/mediatek/mtk_hnat/hnat_nf_hook.c
-@@ -2741,7 +2741,9 @@
+@@ -2838,7 +2838,9 @@
  	struct vlan_hdr *vhdr;
  	struct ethhdr *eth;
  	struct nf_conn *ct;

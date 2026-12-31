@@ -59,7 +59,7 @@ Signed-off-by: SkyLake.Huang <skylake.huang@mediatek.com>
  
  	*spinand->scratchbuf = val;
  	return spi_mem_exec_op(spinand->spimem, &op);
-@@ -199,6 +207,62 @@
+@@ -216,6 +224,62 @@
  {
  	return spinand_upd_cfg(spinand, CFG_ECC_ENABLE,
  			       enable ? CFG_ECC_ENABLE : 0);
@@ -122,7 +122,7 @@ Signed-off-by: SkyLake.Huang <skylake.huang@mediatek.com>
  }
  
  static int spinand_check_ecc_status(struct spinand_device *spinand, u8 status)
-@@ -1039,6 +1103,242 @@
+@@ -1057,6 +1121,242 @@
  	return 0;
  }
  
@@ -365,7 +365,7 @@ Signed-off-by: SkyLake.Huang <skylake.huang@mediatek.com>
  static int spinand_id_detect(struct spinand_device *spinand)
  {
  	u8 *id = spinand->id.data;
-@@ -1070,7 +1370,7 @@
+@@ -1088,7 +1388,7 @@
  
  static int spinand_manufacturer_init(struct spinand_device *spinand)
  {
@@ -374,7 +374,7 @@ Signed-off-by: SkyLake.Huang <skylake.huang@mediatek.com>
  		return spinand->manufacturer->ops->init(spinand);
  
  	return 0;
-@@ -1079,7 +1379,7 @@
+@@ -1097,7 +1397,7 @@
  static void spinand_manufacturer_cleanup(struct spinand_device *spinand)
  {
  	/* Release manufacturer private data */
@@ -383,7 +383,7 @@ Signed-off-by: SkyLake.Huang <skylake.huang@mediatek.com>
  		return spinand->manufacturer->ops->cleanup(spinand);
  }
  
-@@ -1184,37 +1484,456 @@
+@@ -1202,37 +1502,456 @@
  	return -ENOTSUPP;
  }
  
