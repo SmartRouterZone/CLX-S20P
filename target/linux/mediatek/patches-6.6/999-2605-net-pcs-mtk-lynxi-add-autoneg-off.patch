@@ -24,7 +24,7 @@ index ed37399..9700145 100644
  #define SGMII_DUPLEX_HALF		BIT(4)
  #define SGMII_REMOTE_FAULT_DIS		BIT(8)
  
-@@ -138,23 +138,40 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
+@@ -138,31 +138,47 @@ static void mtk_pcs_lynxi_get_state(struct phylink_pcs *pcs,
  				    struct phylink_link_state *state)
  {
  	struct mtk_pcs_lynxi *mpcs = pcs_to_mtk_pcs_lynxi(pcs);
@@ -32,12 +32,19 @@ index ed37399..9700145 100644
 +	unsigned int bm, bmsr, adv, rgc3, sgm_mode;
  
  	/* Read the BMSR and LPA */
- 	regmap_read(mpcs->regmap, SGMSYS_PCS_CONTROL_1, &bm);
+ 	if (regmap_read(mpcs->regmap, SGMSYS_PCS_CONTROL_1, &bm)) {
+ 		state->link = false;
+ 		return;
+ 	}
+ 
  	bmsr = FIELD_GET(SGMII_BMSR, bm);
  
 -	if (state->interface == PHY_INTERFACE_MODE_2500BASEX) {
 +	if (bm & BMCR_ANENABLE) {
-+		regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv);
++		if (regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv)) {
++			state->link = false;
++			return;
++		}
 +		phylink_mii_c22_pcs_decode_state(state, bmsr, FIELD_GET(SGMII_LPA, adv));
 +	} else {
  		state->link = !!(bmsr & BMSR_LSTATUS);
@@ -63,7 +70,11 @@ index ed37399..9700145 100644
 +			break;
 +		}
  
--	regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv);
+-	if (regmap_read(mpcs->regmap, SGMSYS_PCS_ADVERTISE, &adv)) {
+-		state->link = false;
+-		return;
+-	}
+-
 -	phylink_mii_c22_pcs_decode_state(state, bmsr, FIELD_GET(SGMII_LPA, adv));
 +		if (sgm_mode & SGMII_DUPLEX_HALF)
 +			state->duplex = DUPLEX_HALF;

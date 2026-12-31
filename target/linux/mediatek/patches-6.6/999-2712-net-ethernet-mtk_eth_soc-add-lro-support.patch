@@ -405,13 +405,13 @@ Subject: [PATCH] net: ethernet: mtk_eth_soc: add hw lro support
  					       mtk_handle_irq_rx, 0,
 @@ -6037,6 +6208,13 @@
  		for (i = 1; i < MTK_RX_RSS_NUM; i++)
- 			netif_napi_add(&eth->dummy_dev, &eth->rx_napi[MTK_RSS_RING(i)].napi,
+ 			netif_napi_add(eth->dummy_dev, &eth->rx_napi[MTK_RSS_RING(i)].napi,
  				       mtk_napi_rx);
 +	}
 +
 +	if (eth->hwlro) {
 +		for (i = 0; i < MTK_HW_LRO_RING_NUM; i++) {
-+			netif_napi_add(&eth->dummy_dev, &eth->rx_napi[MTK_HW_LRO_RING(i)].napi,
++			netif_napi_add(eth->dummy_dev, &eth->rx_napi[MTK_HW_LRO_RING(i)].napi,
 +				       mtk_napi_rx);
 +		}
  	}
